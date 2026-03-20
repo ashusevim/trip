@@ -1,0 +1,282 @@
+[
+  {
+    "city": "Manali",
+    "country": "India",
+    "category": "Mountain",
+    "description": "Himalayan resort town on the Beas River, base for Rohtang Pass and Solang Valley.",
+    "basePricePerPerson": 8200,
+    "imageUrl": "https://images.unsplash.com/photo-1711943728939-d50142512e5b?w=800&h=600&fit=crop&q=80",
+    "latitude": 32.2396,
+    "longitude": 77.1887
+  },
+  {
+    "city": "Leh",
+    "country": "India",
+    "category": "Mountain",
+    "description": "High-desert capital of Ladakh, gateway to monasteries, Pangong Lake, and Nubra Valley.",
+    "basePricePerPerson": 9500,
+    "imageUrl": "https://images.unsplash.com/photo-1535972728647-3821361e7664?w=800&h=600&fit=crop&q=80",
+    "latitude": 34.1526,
+    "longitude": 77.5771
+  },
+  {
+    "city": "Shimla",
+    "country": "India",
+    "category": "Mountain",
+    "description": "Former British summer capital, Ridge and Mall Road amid pine-covered ridges.",
+    "basePricePerPerson": 7800,
+    "imageUrl": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=800&h=600&fit=crop&q=80",
+    "latitude": 31.1048,
+    "longitude": 77.1734
+  },
+  {
+    "city": "Darjeeling",
+    "country": "India",
+    "category": "Mountain",
+    "description": "Tea plantations, Tiger Hill sunrises, and the Darjeeling Himalayan Railway.",
+    "basePricePerPerson": 8000,
+    "imageUrl": "https://images.unsplash.com/photo-1546882292-c5ac8a248098?w=800&h=600&fit=crop&q=80",
+    "latitude": 27.041,
+    "longitude": 88.2663
+  },
+  {
+    "city": "Goa",
+    "country": "India",
+    "category": "Beach",
+    "description": "Arabian Sea coastline, Portuguese heritage, beaches from Calangute to Palolem.",
+    "basePricePerPerson": 6500,
+    "imageUrl": "https://images.unsplash.com/photo-1769069262252-297afca84079?w=800&h=600&fit=crop&q=80",
+    "latitude": 15.4989,
+    "longitude": 73.8282
+  },
+  {
+    "city": "Varkala",
+    "country": "India",
+    "category": "Beach",
+    "description": "Cliff-backed beaches on the Malabar Coast, temples, and calm Laccadive Sea views.",
+    "basePricePerPerson": 6200,
+    "imageUrl": "https://images.unsplash.com/photo-1668518891186-c07180869132?w=800&h=600&fit=crop&q=80",
+    "latitude": 8.7379,
+    "longitude": 76.7163
+  },
+  {
+    "city": "Pondicherry",
+    "country": "India",
+    "category": "Beach",
+    "description": "French Quarter grid, Promenade Beach, and Sri Aurobindo Ashram nearby.",
+    "basePricePerPerson": 6400,
+    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop&q=80",
+    "latitude": 11.9416,
+    "longitude": 79.8083
+  },
+  {
+    "city": "Munnar",
+    "country": "India",
+    "category": "Nature",
+    "description": "Western Ghats hill station, tea estates, Eravikulam National Park, and Anamudi views.",
+    "basePricePerPerson": 7000,
+    "imageUrl": "https://images.unsplash.com/photo-1742106856764-148b748b4d3c?w=800&h=600&fit=crop&q=80",
+    "latitude": 10.0889,
+    "longitude": 77.0597
+  },
+  {
+    "city": "Jim Corbett",
+    "country": "India",
+    "category": "Nature",
+    "description": "Jim Corbett National Park: dense sal forests, Ramganga River, and tiger-focused safaris.",
+    "basePricePerPerson": 9000,
+    "imageUrl": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop&q=80",
+    "latitude": 29.5308,
+    "longitude": 78.7747
+  },
+  {
+    "city": "Varanasi",
+    "country": "India",
+    "category": "Heritage",
+    "description": "Ganges ghats, Kashi Vishwanath Temple, evening aarti, and ancient lanes of Banaras.",
+    "basePricePerPerson": 5500,
+    "imageUrl": "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&h=600&fit=crop&q=80",
+    "latitude": 25.3176,
+    "longitude": 82.9739
+  },
+  {
+    "city": "Jaipur",
+    "country": "India",
+    "category": "Heritage",
+    "description": "Amber Fort, Hawa Mahal, City Palace, and UNESCO hill forts of Rajasthan.",
+    "basePricePerPerson": 7500,
+    "imageUrl": "https://images.unsplash.com/photo-1585506942812-e72b29cef752?w=800&h=600&fit=crop&q=80",
+    "latitude": 26.9124,
+    "longitude": 75.7873
+  },
+  {
+    "city": "Hampi",
+    "country": "India",
+    "category": "Heritage",
+    "description": "UNESCO Vijayanagara ruins, boulder-strewn landscape, and Virupaksha Temple.",
+    "basePricePerPerson": 6800,
+    "imageUrl": "https://images.unsplash.com/photo-1667115788180-deb06eb49dd1?w=800&h=600&fit=crop&q=80",
+    "latitude": 15.335,
+    "longitude": 76.46
+  },
+  {
+    "city": "Agra",
+    "country": "India",
+    "category": "Heritage",
+    "description": "Home of the Taj Mahal, Agra Fort, and Mughal-era gardens along the Yamuna River.",
+    "basePricePerPerson": 6000,
+    "imageUrl": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop&q=80",
+    "latitude": 27.1767,
+    "longitude": 78.0081
+  },
+  {
+    "city": "Udaipur",
+    "country": "India",
+    "category": "Heritage",
+    "description": "City of Lakes, Lake Palace on Pichola, City Palace complex, and Aravalli hill backdrop.",
+    "basePricePerPerson": 8500,
+    "imageUrl": "https://images.unsplash.com/photo-1706961121527-4017856774c7?w=800&h=600&fit=crop&q=80",
+    "latitude": 24.5854,
+    "longitude": 73.7125
+  },
+  {
+    "city": "Rishikesh",
+    "country": "India",
+    "category": "Nature",
+    "description": "Yoga capital of the world, Lakshman Jhula over the Ganges, and white-water rafting.",
+    "basePricePerPerson": 5800,
+    "imageUrl": "https://images.unsplash.com/photo-1678788166239-b28733f56956?w=800&h=600&fit=crop&q=80",
+    "latitude": 30.0869,
+    "longitude": 78.2676
+  },
+  {
+    "city": "Alleppey",
+    "country": "India",
+    "category": "Nature",
+    "description": "Kerala backwaters, traditional houseboat cruises, coconut palms, and Vembanad Lake.",
+    "basePricePerPerson": 7200,
+    "imageUrl": "https://images.unsplash.com/photo-1714302947502-2472b43f15d6?w=800&h=600&fit=crop&q=80",
+    "latitude": 9.4981,
+    "longitude": 76.3388
+  },
+  {
+    "city": "Cherrapunji",
+    "country": "India",
+    "category": "Nature",
+    "description": "Living root bridges of Meghalaya, one of the wettest places on Earth, and dramatic waterfalls.",
+    "basePricePerPerson": 8800,
+    "imageUrl": "https://images.unsplash.com/photo-1698429358246-807d8972da9a?w=800&h=600&fit=crop&q=80",
+    "latitude": 25.2703,
+    "longitude": 91.7322
+  },
+  {
+    "city": "Santorini",
+    "country": "Greece",
+    "category": "Beach",
+    "description": "Iconic white-washed buildings with blue domes overlooking the Aegean Sea caldera.",
+    "basePricePerPerson": 45000,
+    "imageUrl": "https://images.unsplash.com/photo-1755508270156-be49be8ae1e9?w=800&h=600&fit=crop&q=80",
+    "latitude": 36.3932,
+    "longitude": 25.4615
+  },
+  {
+    "city": "Bali",
+    "country": "Indonesia",
+    "category": "Nature",
+    "description": "Tegalalang rice terraces, ancient temples, volcanic landscapes, and vibrant culture.",
+    "basePricePerPerson": 25000,
+    "imageUrl": "https://images.unsplash.com/photo-1557093793-d149a38a1be8?w=800&h=600&fit=crop&q=80",
+    "latitude": -8.3405,
+    "longitude": 115.092
+  },
+  {
+    "city": "Maldives",
+    "country": "Maldives",
+    "category": "Beach",
+    "description": "Crystal-clear turquoise waters, overwater villas, coral reefs, and pristine white-sand beaches.",
+    "basePricePerPerson": 55000,
+    "imageUrl": "https://images.unsplash.com/photo-1602217401731-1b9d5c2384f7?w=800&h=600&fit=crop&q=80",
+    "latitude": 3.2028,
+    "longitude": 73.2207
+  },
+  {
+    "city": "Cusco",
+    "country": "Peru",
+    "category": "Heritage",
+    "description": "Gateway to Machu Picchu, Inca ruins, Spanish colonial plazas, and Sacred Valley trails.",
+    "basePricePerPerson": 48000,
+    "imageUrl": "https://images.unsplash.com/photo-1725197892394-0c0c598ecb98?w=800&h=600&fit=crop&q=80",
+    "latitude": -13.5319,
+    "longitude": -71.9675
+  },
+  {
+    "city": "Kyoto",
+    "country": "Japan",
+    "category": "Heritage",
+    "description": "Golden Pavilion, bamboo groves of Arashiyama, Fushimi Inari shrine, and traditional geisha district.",
+    "basePricePerPerson": 42000,
+    "imageUrl": "https://images.unsplash.com/photo-1717060772955-9c810b87f83c?w=800&h=600&fit=crop&q=80",
+    "latitude": 35.0116,
+    "longitude": 135.7681
+  },
+  {
+    "city": "Cappadocia",
+    "country": "Turkey",
+    "category": "Mountain",
+    "description": "Fairy chimneys, sunrise hot-air balloon rides, cave hotels, and ancient underground cities.",
+    "basePricePerPerson": 35000,
+    "imageUrl": "https://images.unsplash.com/photo-1523618084-5586c1703251?w=800&h=600&fit=crop&q=80",
+    "latitude": 38.6431,
+    "longitude": 34.8289
+  },
+  {
+    "city": "Rome",
+    "country": "Italy",
+    "category": "Heritage",
+    "description": "Colosseum, Roman Forum, Vatican City, Trevi Fountain, and centuries of art and architecture.",
+    "basePricePerPerson": 40000,
+    "imageUrl": "https://images.unsplash.com/photo-1663787059632-38c53cbb9dfe?w=800&h=600&fit=crop&q=80",
+    "latitude": 41.9028,
+    "longitude": 12.4964
+  },
+  {
+    "city": "Paris",
+    "country": "France",
+    "category": "Heritage",
+    "description": "Eiffel Tower, Louvre Museum, Notre-Dame, Seine cruises, and Montmartre charm.",
+    "basePricePerPerson": 50000,
+    "imageUrl": "https://images.unsplash.com/photo-1707138657741-dd791f7d70cd?w=800&h=600&fit=crop&q=80",
+    "latitude": 48.8566,
+    "longitude": 2.3522
+  },
+  {
+    "city": "Banff",
+    "country": "Canada",
+    "category": "Mountain",
+    "description": "Lake Louise, turquoise glacial lakes, Canadian Rockies, and world-class skiing and hiking.",
+    "basePricePerPerson": 52000,
+    "imageUrl": "https://images.unsplash.com/photo-1667790295321-df9e0c96e867?w=800&h=600&fit=crop&q=80",
+    "latitude": 51.1784,
+    "longitude": -115.5708
+  },
+  {
+    "city": "Dubai",
+    "country": "UAE",
+    "category": "Heritage",
+    "description": "Burj Khalifa, Dubai Creek, luxury malls, desert safaris, and futuristic architecture.",
+    "basePricePerPerson": 38000,
+    "imageUrl": "https://images.unsplash.com/photo-1751473058035-3b7ef98d0367?w=800&h=600&fit=crop&q=80",
+    "latitude": 25.2048,
+    "longitude": 55.2708
+  },
+  {
+    "city": "Interlaken",
+    "country": "Switzerland",
+    "category": "Mountain",
+    "description": "Swiss Alps gateway between Lake Thun and Lake Brienz, Jungfrau views, and adventure sports.",
+    "basePricePerPerson": 65000,
+    "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&q=80",
+    "latitude": 46.6863,
+    "longitude": 7.8632
+  }
+]

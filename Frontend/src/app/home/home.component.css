@@ -1,0 +1,11 @@
+/* Add this at the top of your home component css */
+
+
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.animate-kenburns {
+  animation: kenburns 20s infinite alternate linear;
+}

@@ -1,0 +1,41 @@
+<nav class="navbar">
+  <div class="logo">
+    <!-- <img src="assets/images/logo3.jpg"> -->
+  <a routerLink="/" > <img src="assets/images/logo4.png" alt="The Logo"> </a>
+     <!-- <img src="assets/images/Logo_2.png" alt="Logo">  -->
+  </div>
+
+  <div class="menu-icon" (click)="toggleMenu()">☰</div>
+
+  <ul class="nav-links" [class.active]="isMenuOpen">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/trip-planner" routerLinkActive="active">Trip planner</a></li>
+    <li><a routerLink="/destinations" routerLinkActive="active">Destinations</a></li>
+    <li *ngIf="isLoggedIn"><a routerLink="/my-trips" routerLinkActive="active">My trips</a></li>
+    
+    <ng-container *ngIf="!isLoggedIn">
+      <li class="mobile-login">
+        <button class="login-btn" routerLink="/login">Login</button>
+      </li>
+    </ng-container>
+    
+    <ng-container *ngIf="isLoggedIn">
+      <li class="mobile-login">
+        <button type="button" class="login-btn" (click)="onLogout()">Logout</button>
+      </li>
+    </ng-container>
+  </ul>
+
+  <div class="desktop-login">
+    <button *ngIf="!isLoggedIn" class="login-btn" routerLink="/login">
+      Login
+    </button>
+    
+    <div *ngIf="isLoggedIn" class="user-actions">
+      <button type="button" class="profile-icon-btn" routerLink="/my-trips" aria-label="My trips">👤</button>
+      <button type="button" class="login-btn logout-style" (click)="onLogout()">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>

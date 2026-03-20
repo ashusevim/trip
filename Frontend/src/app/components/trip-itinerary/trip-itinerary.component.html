@@ -1,0 +1,159 @@
+<div class="min-h-screen bg-[#f8fafc] py-8 sm:py-12 px-3 sm:px-4 md:px-6">
+  <div class="w-full max-w-none mx-auto">
+    <button
+      type="button"
+      (click)="backToTrips()"
+      class="mb-6 text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+    >
+      ← Back to my trips
+    </button>
+
+    <div *ngIf="loading" class="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-12 text-center text-slate-500 font-medium">
+      Loading itinerary…
+    </div>
+
+    <div *ngIf="!loading && loadError" class="bg-white rounded-[2rem] border border-red-100 shadow-sm p-10 text-center">
+      <p class="text-red-600 font-bold mb-4">{{ loadError }}</p>
+      <a routerLink="/login" class="text-indigo-600 font-bold text-sm">Log in</a>
+      <span class="text-slate-400 mx-2">·</span>
+      <button type="button" (click)="backToTrips()" class="text-indigo-600 font-bold text-sm">My trips</button>
+    </div>
+
+    <ng-container *ngIf="!loading && trip && !loadError">
+      <header class="mb-10">
+        <p class="text-xs font-black uppercase tracking-widest text-indigo-500 mb-2">Your itinerary</p>
+        <h1 class="text-4xl font-black text-[#0f172a] tracking-tight">{{ trip.tripName }}</h1>
+        <p class="text-slate-600 mt-2 font-medium">
+          {{ trip.destination?.city }}, {{ trip.destination?.country }}
+          <span class="text-slate-400">·</span>
+          {{ trip.startDate }} → {{ trip.endDate }}
+        </p>
+        <div class="flex flex-wrap gap-4 mt-4 text-sm">
+          <span class="bg-slate-100 px-3 py-1 rounded-full font-bold text-slate-700">{{ trip.guestCount }} travelers</span>
+          <span class="bg-slate-100 px-3 py-1 rounded-full font-bold text-slate-700">₹{{ trip.totalBudget }} budget</span>
+          <span class="bg-indigo-50 px-3 py-1 rounded-full font-bold text-indigo-700">{{ trip.status }}</span>
+        </div>
+      </header>
+
+      <section
+        *ngIf="geminiLoading || geminiError || gemini"
+        class="mb-10 rounded-[1.75rem] border border-violet-100 bg-gradient-to-br from-violet-50/80 to-indigo-50/50 p-6 md:p-8 shadow-sm"
+        aria-label="Gemini travel suggestions"
+      >
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-sm font-black uppercase tracking-widest text-violet-700">what you can do</h2>
+        </div>
+
+        <div *ngIf="geminiLoading" class="text-slate-600 font-medium animate-pulse">
+          Generating personalized activities and tips…
+        </div>
+
+        <div *ngIf="!geminiLoading && geminiError" class="rounded-xl bg-red-50 border border-red-100 text-red-800 text-sm font-medium px-4 py-3">
+          {{ geminiError }}
+        </div>
+
+        <ng-container *ngIf="!geminiLoading && !geminiError && gemini">
+          <div *ngIf="!gemini.available" class="rounded-xl bg-amber-50 border border-amber-100 text-amber-900 text-sm leading-relaxed px-4 py-3">
+            {{ gemini.unavailableReason || 'Suggestions are not available right now.' }}
+          </div>
+
+          <div *ngIf="gemini.available" class="space-y-8">
+            <p *ngIf="gemini.summary" class="text-slate-800 leading-relaxed font-medium">
+              {{ gemini.summary }}
+            </p>
+
+            <div *ngIf="gemini.placesToVisit?.length" class="bg-white/90 rounded-2xl border border-sky-100 p-5 shadow-sm">
+              <h3 class="text-xs font-black uppercase tracking-wider text-sky-800 mb-1 flex items-center gap-2">
+                <span aria-hidden="true" class="text-base">📍</span>
+                Places to visit
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                <article
+                  *ngFor="let place of gemini.placesToVisit; let i = index"
+                  class="rounded-xl border border-slate-100 bg-white overflow-hidden shadow-sm flex flex-col"
+                >
+                  <div class="aspect-[4/3] bg-slate-100 relative">
+                    <img
+                      *ngIf="place.imageUrl && !placePhotoFailed[i]"
+                      [src]="place.imageUrl"
+                      [alt]="'Photo: ' + place.name"
+                      class="absolute inset-0 w-full h-full object-cover"
+                      loading="lazy"
+                      (error)="onPlacePhotoError(i)"
+                    />
+                    <div
+                      *ngIf="!place.imageUrl || placePhotoFailed[i]"
+                      class="absolute inset-0 flex items-center justify-center text-slate-400 text-xs font-medium px-3 text-center"
+                    >
+                      No photo
+                    </div>
+                  </div>
+                  <div class="p-3 min-h-0">
+                    <p class="font-bold text-slate-900 text-sm leading-snug">{{ place.name }}</p>
+                    <p *ngIf="place.note" class="text-slate-600 text-xs mt-1 leading-relaxed">{{ place.note }}</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div *ngIf="gemini.topActivities?.length" class="bg-white/90 rounded-2xl border border-slate-100 p-5">
+                <h3 class="text-xs font-black uppercase tracking-wider text-indigo-600 mb-3">Top activities</h3>
+                <ul class="space-y-2 text-sm text-slate-700">
+                  <li *ngFor="let item of gemini.topActivities" class="flex gap-2">
+                    <span class="text-indigo-500 font-bold shrink-0">·</span>
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div *ngIf="gemini.thingsYouCanDo?.length" class="bg-white/90 rounded-2xl border border-slate-100 p-5">
+                <h3 class="text-xs font-black uppercase tracking-wider text-violet-600 mb-3">Things you can do</h3>
+                <ul class="space-y-2 text-sm text-slate-700">
+                  <li *ngFor="let item of gemini.thingsYouCanDo" class="flex gap-2">
+                    <span class="text-violet-500 font-bold shrink-0">·</span>
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div *ngIf="gemini.practicalTips?.length" class="bg-white/90 rounded-2xl border border-slate-100 p-5">
+              <h3 class="text-xs font-black uppercase tracking-wider text-slate-600 mb-3">Practical tips</h3>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li *ngFor="let tip of gemini.practicalTips" class="flex gap-2">
+                  <span class="text-emerald-600 font-bold shrink-0">✓</span>
+                  <span>{{ tip }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </ng-container>
+      </section>
+
+      <section *ngIf="days.length; else noDays" class="space-y-4">
+        <article
+          *ngFor="let day of days"
+          class="bg-white rounded-[1.75rem] border border-slate-100 shadow-sm p-6 md:p-8 flex gap-6"
+        >
+          <div
+            class="shrink-0 w-14 h-14 rounded-2xl bg-[#0f172a] text-white flex flex-col items-center justify-center font-black leading-tight"
+          >
+            <span class="text-[10px] uppercase opacity-80">Day</span>
+            <span class="text-xl">{{ day.dayNumber }}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-black uppercase text-slate-400 mb-1">{{ calendarDateForDay(day) }}</p>
+            <p class="text-slate-800 leading-relaxed whitespace-pre-line">{{ day.activities || 'Free time — explore at your own pace.' }}</p>
+          </div>
+        </article>
+      </section>
+
+      <ng-template #noDays>
+        <div class="bg-white rounded-[2rem] border-2 border-dashed border-slate-200 p-12 text-center text-slate-500">
+          <p class="font-bold">No day-by-day template is stored for this destination yet.</p>
+          <p class="text-sm mt-2">Your trip dates and budget are saved. When daily activities exist for this destination, they will appear here.</p>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

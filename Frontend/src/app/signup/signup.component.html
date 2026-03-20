@@ -1,0 +1,126 @@
+<!-- <div class="min-h-screen bg-[#f8fafc] flex items-center justify-center p-6">
+  <div class="bg-white w-full max-w-md p-10 rounded-[2.5rem] shadow-2xl border border-slate-100 mt-20">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-black text-[#0f172a]">Create Account</h2>
+      <p class="text-slate-500 mt-2 font-medium">Join us for your next adventure</p>
+    </div>
+    
+    <form (submit)="$event.preventDefault()" class="space-y-4">
+      <input 
+        type="text" 
+        name="name"
+        placeholder="Full Name" 
+        [(ngModel)]="userData.name" 
+        class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" required>
+      
+      <input 
+        type="email" 
+        name="email"
+        placeholder="Email Address" 
+        [(ngModel)]="userData.email" 
+        class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" required>
+      
+      <input 
+        type="text" 
+        name="phone"
+        placeholder="Phone Number" 
+        [(ngModel)]="userData.phone" 
+        class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" required>
+
+      <input 
+        type="password" 
+        name="password"
+        placeholder="Password" 
+        [(ngModel)]="userData.password" 
+        class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" [required]="true">
+      
+      <button (click)="signup()" class="w-full bg-[#6366f1] text-white p-4 rounded-2xl font-bold shadow-lg shadow-indigo-100 hover:bg-[#4f46e5] transition-all active:scale-95">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center mt-6 text-slate-500 font-medium">
+      Already have an account? 
+      <a routerLink="/login" class="text-[#6366f1] font-bold hover:underline">Login</a>
+    </p>
+  </div>
+</div> -->
+
+
+<div class="min-h-screen bg-[#f8fafc] flex items-center justify-center p-6">
+  <div class="bg-white w-full max-w-md p-10 rounded-[2.5rem] shadow-2xl border border-slate-100 mt-20">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-black text-[#0f172a]">Create Account</h2>
+      <p class="text-slate-500 mt-2 font-medium">Join us for your next adventure</p>
+    </div>
+    
+    <form #signupForm="ngForm" (ngSubmit)="signup()" class="space-y-4">
+      
+      <div>
+        <input 
+          type="text" name="name" placeholder="Full Name" 
+          [(ngModel)]="userData.name" 
+          #name="ngModel"
+          class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" 
+          required minlength="3">
+        <p *ngIf="name.invalid && (name.dirty || name.touched)" class="text-red-500 text-[11px] mt-1 ml-2 font-bold">
+          Please enter your full name (min 3 chars).
+        </p>
+      </div>
+      
+      <div>
+        <input 
+          type="email" name="email" placeholder="Email Address" 
+          [(ngModel)]="userData.email" 
+          #email="ngModel"
+          class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" 
+          required email>
+        <p *ngIf="email.invalid && (email.dirty || email.touched)" class="text-red-500 text-[11px] mt-1 ml-2 font-bold">
+          Please enter a valid email address.
+        </p>
+      </div>
+      
+      <div>
+        <input 
+          type="text" name="phone" placeholder="Phone Number" 
+          [(ngModel)]="userData.phone" 
+          #phone="ngModel"
+          class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" 
+          required pattern="[0-9]{10}">
+        <p *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="text-red-500 text-[11px] mt-1 ml-2 font-bold">
+          Enter a valid 10-digit phone number.
+        </p>
+      </div>
+
+      <div>
+        <input 
+          type="password" name="password" placeholder="Password" 
+          [(ngModel)]="userData.password" 
+          #password="ngModel"
+          class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-indigo-500/5 outline-none transition-all" 
+          required 
+          pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$">
+        
+        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-red-500 text-[10px] mt-1 ml-2 font-bold leading-tight">
+          <p *ngIf="password.errors?.['required']">Password is required.</p>
+          <p *ngIf="password.errors?.['pattern']">
+            Must have: 1 Uppercase, 1 Lowercase, 1 Number, and 1 Special Character.
+          </p>
+          <p *ngIf="password.errors?.['minlength']">Minimum 6 characters.</p>
+        </div>
+      </div>
+      
+      <button 
+        type="submit"
+        [disabled]="signupForm.invalid"
+        class="w-full bg-[#6366f1] text-white p-4 rounded-2xl font-bold shadow-lg shadow-indigo-100 hover:bg-[#4f46e5] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center mt-6 text-slate-500 font-medium">
+      Already have an account? 
+      <a routerLink="/login" class="text-[#6366f1] font-bold hover:underline">Login</a>
+    </p>
+  </div>
+</div>

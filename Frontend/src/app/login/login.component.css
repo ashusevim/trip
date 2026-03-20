@@ -1,0 +1,9 @@
+
+.min-h-screen {
+  padding-top: 80px; 
+}
+
+/* Ensure inputs have a modern focus ring */
+input:focus {
+  border-color: #6366f1;
+}

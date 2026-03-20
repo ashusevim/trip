@@ -1,0 +1,6 @@
+@import '../login/login.component.css';
+
+/* Add extra padding to account for the fixed navbar height */
+.min-h-screen {
+  padding-top: 80px; 
+}

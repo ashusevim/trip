@@ -1,0 +1,101 @@
+
+<div class="min-h-screen bg-[#f8fafc] py-12 px-4">
+  <div class="max-w-4xl mx-auto">
+    
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-black text-[#0f172a] tracking-tight">Plan Your <span class="text-[#6366f1]">Adventure</span></h1>
+      <p class="text-slate-500 mt-2 font-medium">Finalize your details to generate your smart itinerary.</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <section class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 space-y-6">
+        <div>
+          <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Destination</label>
+          <select [(ngModel)]="tripRequest.destinationId" (change)="updateSelectedDestination()"
+                  class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option [value]="0">Where to?</option>
+            <option *ngFor="let dest of destinations" [value]="dest.destinationId">{{ dest.city }}, {{ dest.country }}</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Check-in</label>
+            <input type="date" 
+                   [min]="minDate"
+                   [(ngModel)]="tripRequest.startDate" 
+                   class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Check-out</label>
+            <input type="date" 
+                   [min]="tripRequest.startDate || minDate"
+                   [(ngModel)]="tripRequest.endDate" 
+                   class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Travelers</label>
+          <div class="flex items-center bg-slate-50 rounded-2xl p-2">
+            <button (click)="tripRequest.guestCount = tripRequest.guestCount > 1 ? tripRequest.guestCount - 1 : 1" 
+                    class="w-10 h-10 bg-white rounded-xl shadow-sm font-bold text-slate-600">-</button>
+            <input type="number" [(ngModel)]="tripRequest.guestCount" 
+                   class="w-full bg-transparent text-center font-bold text-slate-800 outline-none pointer-events-none">
+            <button (click)="tripRequest.guestCount = tripRequest.guestCount + 1" 
+                    class="w-10 h-10 bg-white rounded-xl shadow-sm font-bold text-slate-600">+</button>
+          </div>
+        </div>
+
+        <button (click)="onSubmit()" [disabled]="!isFormValid()"
+                class="w-full bg-[#0f172a] text-white font-black py-5 rounded-2xl hover:bg-[#6366f1] transition-all disabled:opacity-30 active:scale-95">
+          GENERATE SMART ITINERARY
+        </button>
+      </section>
+
+      <aside class="flex flex-col">
+        <div *ngIf="itineraryGenerated; else emptyState" class="bg-[#0f172a] text-white p-10 rounded-[2.5rem] shadow-2xl animate-in fade-in slide-in-from-right-4 duration-500">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center">
+              <span class="material-icons text-white text-sm">auto_awesome</span>
+            </div>
+            <h3 class="text-xl font-bold">Trip Summary</h3>
+          </div>
+          
+          <div class="space-y-6">
+            <div class="flex justify-between border-b border-white/10 pb-4">
+              <span class="text-slate-400 text-sm">Destination</span>
+              <span class="font-bold text-indigo-400">{{ selectedDest?.city }}</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-4">
+              <span class="text-slate-400 text-sm">Duration</span>
+              <span class="font-bold">{{ getDuration() }} Days</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-4">
+              <span class="text-slate-400 text-sm">Travelers</span>
+              <span class="font-bold">{{ tripRequest.guestCount }}</span>
+            </div>
+            <div class="pt-6">
+              <p class="text-[10px] text-slate-500 uppercase font-black tracking-widest">Estimated Budget</p>
+              <p class="text-5xl font-black text-white">₹{{ getEstimatedCost() }}</p>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #emptyState>
+          <div class="flex-grow border-2 border-dashed border-slate-200 rounded-[2.5rem] flex flex-col items-center justify-center p-12 text-center bg-white/50">
+            <span class="material-icons text-slate-300 text-5xl mb-4">pending_actions</span>
+            <p class="text-slate-400 font-bold">
+              <span *ngIf="!tripRequest.startDate || !tripRequest.endDate; else readyToGo">
+                Fill in your travel dates to <br> see the breakdown.
+              </span>
+              <ng-template #readyToGo>Click the button to generate your plan!</ng-template>
+            </p>
+          </div>
+        </ng-template>
+      </aside>
+
+    </div>
+  </div>
+</div>

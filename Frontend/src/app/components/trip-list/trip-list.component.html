@@ -1,0 +1,88 @@
+<div class="w-full max-w-none mx-auto px-3 sm:px-4 md:px-6 py-8 sm:py-10">
+  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-8 border-b border-stone-200 pb-6">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight">
+        {{ selectedCategory ? selectedCategory + ' — trips' : 'My trips' }}
+      </h2>
+      <p class="text-sm text-stone-500 mt-1" *ngIf="selectedCategory">
+        Showing trips whose title matches this filter.
+      </p>
+    </div>
+    <p class="text-sm text-stone-500 tabular-nums">
+      {{ filteredTrips.length }} {{ filteredTrips.length === 1 ? 'trip' : 'trips' }}
+    </p>
+  </header>
+
+  <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 list-none p-0 m-0" role="list">
+    <li *ngFor="let trip of filteredTrips" class="min-w-0">
+      <article
+        class="group flex h-full flex-col border border-stone-200 bg-white transition-colors hover:border-stone-400 focus-within:border-stone-400"
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-stone-100">
+          <img
+            *ngIf="trip.destination?.imageUrl"
+            [src]="trip.destination!.imageUrl!"
+            [alt]="trip.destination?.city ? 'Photo of ' + trip.destination!.city : 'Destination photo'"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div
+            *ngIf="!trip.destination?.imageUrl"
+            class="flex h-full min-h-[8.5rem] flex-col justify-end bg-stone-200 p-4"
+          >
+            <p class="text-xs uppercase tracking-wide text-stone-600">Destination</p>
+            <p class="text-lg font-medium text-stone-900">
+              {{ trip.destination?.city || '—' }}<span *ngIf="trip.destination?.country">, {{ trip.destination?.country }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-1 flex-col p-4 sm:p-5">
+          <h3 class="text-lg font-medium text-stone-900 leading-snug pr-2">
+            {{ trip.tripName || 'Untitled trip' }}
+          </h3>
+          <p class="text-sm text-stone-500 mt-0.5" *ngIf="trip.destination?.imageUrl">
+            {{ trip.destination?.city }}<span *ngIf="trip.destination?.country">, {{ trip.destination?.country }}</span>
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-stone-600">
+            <time class="tabular-nums">{{ trip.startDate }}</time>
+            <span class="text-stone-300" aria-hidden="true">—</span>
+            <time class="tabular-nums">{{ trip.endDate }}</time>
+            <span class="text-stone-300 hidden sm:inline" aria-hidden="true">·</span>
+            <span class="tabular-nums">{{ trip.guestCount }} {{ trip.guestCount === 1 ? 'guest' : 'guests' }}</span>
+            <span class="text-stone-300 hidden sm:inline" aria-hidden="true">·</span>
+            <span class="tabular-nums">₹{{ trip.totalBudget }}</span>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between gap-3 pt-4 border-t border-stone-100">
+            <span [class]="'text-xs font-medium uppercase tracking-wide ' + getStatusClass(trip.status)">
+              {{ trip.status }}
+            </span>
+            <a
+              [routerLink]="['/itinerary', trip.tripId]"
+              class="text-sm font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 decoration-1 hover:decoration-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            >
+              Itinerary
+            </a>
+          </div>
+        </div>
+      </article>
+    </li>
+  </ul>
+
+  <div
+    *ngIf="filteredTrips.length === 0"
+    class="border border-dashed border-stone-300 bg-stone-50/50 px-6 py-16 text-center"
+  >
+    <p class="text-stone-600 text-sm max-w-md mx-auto">
+      No trips{{ selectedCategory ? ' for this filter' : '' }}. Try another category or plan a new trip.
+    </p>
+    <a
+      routerLink="/"
+      class="inline-block mt-5 text-sm font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900"
+    >
+      Back home
+    </a>
+  </div>
+</div>
